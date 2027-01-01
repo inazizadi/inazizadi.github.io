@@ -303,21 +303,37 @@
         .info-card:hover { transform: translateY(-5px); box-shadow: 8px 8px 0 var(--border-color); }
 
         /* --- Research Interests Section --- */
-        .research-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 25px;
-            align-items: start;
-            width: 100%;
-        }
+        /* --- Research Interests Section --- */
+.research-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 25px;
+    align-items: start;
+    width: 100%;
+}
 
-        .research-card {
-              text-align: center;
-        }
+.research-card {
+    text-align: center;
+    min-width: 0;
+    transition: transform 0.3s ease;
+}
 
-        .research-card:hover { transform: translateY(-10px) scale(1.05); }
-        .research-icon { font-size: 4.5rem; margin-bottom: 1.5rem; filter: drop-shadow(0 10px 15px rgba(0,0,0,0.1)); }
-        .research-title { font-size: 1.4rem; font-weight: 800; color: var(--text-main); line-height: 1.5; }
+.research-card:hover {
+    transform: translateY(-10px) scale(1.05);
+}
+
+.research-icon {
+    font-size: 4.5rem;
+    margin-bottom: 1.5rem;
+    filter: drop-shadow(0 10px 15px rgba(0,0,0,0.1));
+}
+
+.research-title {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--text-main);
+    line-height: 1.5;
+}
 
         /* --- Publications Section --- */
         .pub-container { max-width: 900px; margin: 0 auto; }
@@ -549,9 +565,10 @@
 }
 
 /* Research Grid Responsive */
+/* Research Grid Responsive */
 @media (max-width: 900px) {
     .research-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
