@@ -304,20 +304,17 @@
 
         /* --- Research Interests Section --- */
         .research-grid {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 3rem;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            align-items: start;
             width: 100%;
-            max-width: 1050px;
-            margin: 0 auto;
         }
+
         .research-card {
-            width: 260px;
-            max-width: 100%;
-            text-align: center;
-            transition: transform 0.4s ease;
+              text-align: center;
         }
+
         .research-card:hover { transform: translateY(-10px) scale(1.05); }
         .research-icon { font-size: 4.5rem; margin-bottom: 1.5rem; filter: drop-shadow(0 10px 15px rgba(0,0,0,0.1)); }
         .research-title { font-size: 1.4rem; font-weight: 800; color: var(--text-main); line-height: 1.5; }
@@ -463,48 +460,106 @@
 
         /* ================= MEDIA QUERIES ================= */
         @media (max-width: 768px) {
-            .hero-content { text-align: center; }
-            .hero-text { text-align: center; }
-            .cta-buttons { justify-content: center; }
-            .title { font-size: 4rem; }
-            .giant-baymax { width: 90vw; height: 90vw; }
-            .gb-eyes { width: 40%; opacity: 0.1; }
-            .mini-baymax { right: 0; bottom: -20px; }
+    .hero-content { text-align: center; }
+    .hero-text { text-align: center; }
+    .cta-buttons { justify-content: center; }
+    .title { font-size: 4rem; }
+    .giant-baymax { width: 90vw; height: 90vw; }
+    .gb-eyes { width: 40%; opacity: 0.1; }
+    .mini-baymax { right: 0; bottom: -20px; }
 
-            .timeline { padding-left: 1rem; }
-            .timeline-item { padding-left: 1.5rem; margin-bottom: 4rem; }
-            .timeline-content.info-card { padding: 1.5rem; }
-            .exp-content-wrapper, .timeline-item:nth-child(even) .exp-content-wrapper { width: 100%; margin-left: 0; }
-            .exp-media-bg, .timeline-item:nth-child(even) .exp-media-bg {
-                top: 0; bottom: 0; right: 0 !important; left: 0 !important;
-                width: 100%; height: 100%; border-radius: 20px !important;
-                -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 100%) !important;
-                mask-image: linear-gradient(to bottom, transparent 0%, black 100%) !important;
-                opacity: 0.15 !important; transform: none !important;
-            }
+    .timeline { padding-left: 1rem; }
+    .timeline-item { padding-left: 1.5rem; margin-bottom: 4rem; }
+    .timeline-content.info-card { padding: 1.5rem; }
+    .exp-content-wrapper,
+    .timeline-item:nth-child(even) .exp-content-wrapper {
+        width: 100%;
+        margin-left: 0;
+    }
 
-            .pub-card { flex-direction: column; text-align: center; align-items: center; }
+    .exp-media-bg,
+    .timeline-item:nth-child(even) .exp-media-bg {
+        top: 0;
+        bottom: 0;
+        right: 0 !important;
+        left: 0 !important;
+        width: 100%;
+        height: 100%;
+        border-radius: 20px !important;
+        -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 100%) !important;
+        mask-image: linear-gradient(to bottom, transparent 0%, black 100%) !important;
+        opacity: 0.15 !important;
+        transform: none !important;
+    }
 
-            .projects-container { flex-direction: column; gap: 2rem; }
+    .pub-card {
+        flex-direction: column;
+        text-align: center;
+        align-items: center;
+    }
 
-            .project-card, .project-card:nth-child(even) {
-                width: 100%;
-                min-height: 320px; padding: 0; flex-direction: column; justify-content: flex-end; text-align: left;
-            }
-            .project-content {
-                padding: 3rem 1.5rem 1.5rem 1.5rem;
-                background: linear-gradient(to top, rgba(15, 23, 42, 0.95) 0%, rgba(15, 23, 42, 0.6) 70%, transparent 100%);
-                align-items: flex-start;
-            }
-            .project-image-container {
-                position: absolute; top: 0; left: 0 !important; right: 0 !important; bottom: 0; width: 100%; height: 100%; margin: 0; aspect-ratio: auto;
-            }
-            .project-card:hover .project-image-container { transform: scale(1.05); }
+    .projects-container {
+        flex-direction: column;
+        gap: 2rem;
+    }
 
-            /* Contact Responsive */
-            .contact-card { flex-direction: column; text-align: center; gap: 2rem; padding: 1rem; }
-            .contact-text-wrap { text-align: center; }
-        }
+    .project-card,
+    .project-card:nth-child(even) {
+        width: 100%;
+        min-height: 320px;
+        padding: 0;
+        flex-direction: column;
+        justify-content: flex-end;
+        text-align: left;
+    }
+
+    .project-content {
+        padding: 3rem 1.5rem 1.5rem 1.5rem;
+        background: linear-gradient(to top, rgba(15, 23, 42, 0.95) 0%, rgba(15, 23, 42, 0.6) 70%, transparent 100%);
+        align-items: flex-start;
+    }
+
+    .project-image-container {
+        position: absolute;
+        top: 0;
+        left: 0 !important;
+        right: 0 !important;
+        bottom: 0;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        aspect-ratio: auto;
+    }
+
+    .project-card:hover .project-image-container {
+        transform: scale(1.05);
+    }
+
+    /* Contact Responsive */
+    .contact-card {
+        flex-direction: column;
+        text-align: center;
+        gap: 2rem;
+        padding: 1rem;
+    }
+
+    .contact-text-wrap {
+        text-align: center;
+    }
+}
+
+/* Research Grid Responsive */
+@media (max-width: 900px) {
+    .research-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 500px) {
+    .research-grid {
+        grid-template-columns: 1fr;
+    }
+}
     </style>
 </head>
 <body>
@@ -551,7 +606,7 @@
                     <span class="name-hollow">Izadi</span>
                 </h1>
                 <p class="bio">
-                    "Passionate about <strong>social robotics</strong> and <strong>biofluids</strong>, leveraging mechanical engineering to help people."
+                    "Passionate about <strong> robotics</strong> and <strong>biofluids</strong>, leveraging mechanical engineering to help people."
                 </p>
 
                 <div class="cta-buttons">
